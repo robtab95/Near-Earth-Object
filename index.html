@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEO WATCH — Real-time Near Earth Object tracker powered by NASA NeoWs API">
+  <title>NEO WATCH — Near Earth Object Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <div id="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="container">
+        <div class="header-inner">
+          <div class="logo">NEO<span>//</span>WATCH</div>
+          <div class="header-meta">
+            <div class="live-indicator">
+              <div class="live-dot"></div>
+              NASA LIVE FEED
+            </div>
+            <span class="date-display" id="date-display">—</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <div class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+          <h1 class="hero-title">
+            <span class="accent">NEAR EARTH</span><br>
+            <span class="danger-text">OBJECT</span> TRACKER
+          </h1>
+          <p class="hero-sub">// POWERED BY NASA NEOWS API · REAL-TIME ORBITAL DATA</p>
+
+          <!-- DATE CONTROLS -->
+          <div class="controls">
+            <span class="date-label">Range:</span>
+            <div class="date-input-wrap">
+              <input type="date" id="date-start" aria-label="Start date">
+              <span class="date-label">→</span>
+              <input type="date" id="date-end" aria-label="End date">
+              <button class="btn btn-primary" id="btn-fetch">SCAN</button>
+            </div>
+          </div>
+
+          <!-- QUICK RANGE -->
+          <div class="controls" style="margin-bottom:0;">
+            <span class="date-label">Quick:</span>
+            <button class="btn btn-ghost" data-range="1">TODAY</button>
+            <button class="btn btn-ghost" data-range="3">3 DAYS</button>
+            <button class="btn btn-ghost" data-range="7">7 DAYS</button>
+          </div>
+        </section>
+
+        <!-- STATS -->
+        <div class="stats-strip" role="region" aria-label="Summary statistics">
+          <div class="stat-cell">
+            <div class="stat-value" id="stat-total">—</div>
+            <div class="stat-label">Objects Detected</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value danger" id="stat-hazardous">—</div>
+            <div class="stat-label">Potentially Hazardous</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value warn" id="stat-closest">—</div>
+            <div class="stat-label">Closest Approach</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value accent" id="stat-fastest">—</div>
+            <div class="stat-label">Max Velocity</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value" id="stat-large">—</div>
+            <div class="stat-label">Large (&gt;100m)</div>
+          </div>
+        </div>
+
+        <!-- ORBIT DIAGRAM -->
+        <section class="orbit-section">
+          <div class="section-header">
+            <span class="section-tag">⬡ ORBIT DIAGRAM</span>
+            <div class="section-line"></div>
+          </div>
+          <div class="orbit-wrap">
+            <canvas id="orbit-canvas"></canvas>
+            <div class="orbit-tooltip" id="orbit-tooltip"></div>
+            <div class="orbit-footer">
+              <span class="orbit-hint">Click an asteroid dot to open its detail panel</span>
+              <span class="orbit-count"><span id="orbit-neo-count">—</span> objects plotted</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- OBJECTS LIST -->
+        <div class="section-header">
+          <span class="section-tag">⬡ ORBITAL OBJECTS</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="neo-grid" id="neo-grid" role="list">
+          <!-- Cards injected by JS -->
+        </div>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p>Data sourced from <a href="https://api.nasa.gov/" target="_blank" rel="noopener">NASA NeoWs API</a> &nbsp;·&nbsp; Get your free API key at <a href="https://api.nasa.gov/" target="_blank" rel="noopener">api.nasa.gov</a> &nbsp;·&nbsp; NEO WATCH</p>
+      </div>
+    </footer>
+
+  </div><!-- /#app -->
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/orbit.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
